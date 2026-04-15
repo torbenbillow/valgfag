@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valgfag på CBS | Dynamisk sammenligning</title>
+    <meta
+      name="description"
+      content="Dynamisk hjemmeside til at vælge 4 valgfag på CBS, skifte mellem dansk og engelsk og få et samlet overblik over alle 7 fag."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="topbar">
+        <a class="brand" href="#top">CBS Elective Guide</a>
+        <div class="topbar__nav">
+          <div class="topbar__links">
+            <a href="#courses" data-i18n="navCatalog"></a>
+            <a href="#courses" data-i18n="navShortlist"></a>
+            <a href="#comparison" data-i18n="navCompare"></a>
+          </div>
+          <button
+            id="language-toggle"
+            class="language-toggle"
+            type="button"
+            aria-live="polite"
+          ></button>
+        </div>
+      </nav>
+
+      <header class="hero" id="top">
+        <div class="hero__copy">
+          <p class="eyebrow" data-i18n="eyebrow"></p>
+          <h1 data-i18n="heroTitle"></h1>
+          <p class="lead" data-i18n="heroLead"></p>
+        </div>
+
+        <aside class="hero__panel">
+          <ul class="panel__list" id="hero-insights"></ul>
+        </aside>
+      </header>
+
+      <main>
+        <section class="section section--accent" id="courses">
+          <div class="section__heading">
+            <p class="eyebrow" data-i18n="catalogEyebrow"></p>
+            <h2 data-i18n="catalogTitle"></h2>
+            <p class="section-copy" data-i18n="catalogLead"></p>
+          </div>
+
+          <div class="selection-summary" id="selection-summary"></div>
+          <div class="compact-list" id="course-grid"></div>
+        </section>
+
+        <section class="section" id="comparison">
+          <div class="section__heading">
+            <p class="eyebrow" data-i18n="comparisonEyebrow"></p>
+            <h2 data-i18n="comparisonTitle"></h2>
+            <p class="section-copy" data-i18n="comparisonLead"></p>
+          </div>
+
+          <div class="comparison-empty" id="comparison-empty"></div>
+          <div class="comparison-grid" id="comparison-grid"></div>
+          <div class="comparison-table-wrap" id="comparison-table-wrap" hidden>
+            <table class="comparison-table">
+              <thead>
+                <tr id="comparison-head"></tr>
+              </thead>
+              <tbody id="comparison-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
